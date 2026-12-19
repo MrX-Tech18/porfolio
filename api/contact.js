@@ -19,8 +19,9 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
   if (!accessKey) {
+    console.error("Missing required environment variable: WEB3FORMS_ACCESS_KEY");
     return res.status(500).json({ error: "Contact form is not configured." });
   }
 
@@ -59,10 +60,27 @@ module.exports = async function handler(req, res) {
         from_name: "VA Portfolio Website",
       }),
     });
-    const result = await providerResponse.json();
+    let result;
+    try {
+      result = await providerResponse.json();
+    } catch {
+      console.error("Web3Forms returned a non-JSON response:", {
+        status: providerResponse.status,
+        contentType: providerResponse.headers.get("content-type"),
+      });
+      return res.status(502).json({
+        error: "The contact provider returned an unexpected response.",
+      });
+    }
 
-    if (!providerResponse.ok || !result.success) {
-      console.error("Web3Forms rejected an inquiry:", providerResponse.status);
+    if (!providerResponse.ok || result?.success !== true) {
+      console.error("Web3Forms rejected an inquiry:", {
+        status: providerResponse.status,
+        message:
+          typeof result?.message === "string"
+            ? result.message
+            : "No provider error message",
+      });
       return res.status(502).json({
         error: "Unable to send your inquiry right now. Please try again later.",
       });
