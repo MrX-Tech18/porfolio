@@ -19,11 +19,17 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-  if (!accessKey) {
-    console.error(
-      "Missing required environment variable: WEB3FORMS_ACCESS_KEY",
-    );
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.RESEND_FROM_EMAIL?.trim();
+  const to = process.env.CONTACT_TO_EMAIL?.trim();
+  const missingConfig = [
+    !apiKey && "RESEND_API_KEY",
+    !from && "RESEND_FROM_EMAIL",
+    !to && "CONTACT_TO_EMAIL",
+  ].filter(Boolean);
+
+  if (missingConfig.length) {
+    console.error("Missing required environment variables:", missingConfig);
     return res.status(500).json({ error: "Contact form is not configured." });
   }
 
@@ -48,35 +54,42 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const providerResponse = await fetch("https://api.web3forms.com/submit", {
+    const providerResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({
-        access_key: accessKey,
-        name: name.trim(),
-        email: email.trim(),
-        role: role.trim(),
-        service,
-        message: message.trim(),
+        from,
+        to: [to],
+        reply_to: email.trim(),
         subject: "New Portfolio Inquiry",
-        from_name: "VA Portfolio Website",
+        text: [
+          `Name: ${name.trim()}`,
+          `Email: ${email.trim()}`,
+          `Business / Role: ${role.trim() || "Not provided"}`,
+          `Service Needed: ${service}`,
+          "",
+          message.trim(),
+        ].join("\n"),
       }),
     });
     let result;
     try {
       result = await providerResponse.json();
     } catch {
-      console.error("Web3Forms returned a non-JSON response:", {
+      console.error("Resend returned a non-JSON response:", {
         status: providerResponse.status,
         contentType: providerResponse.headers.get("content-type"),
       });
       return res.status(502).json({
-        error: "The contact provider returned an unexpected response.",
+        error: "The email service returned an unexpected response.",
       });
     }
 
-    if (!providerResponse.ok || result?.success !== true) {
-      console.error("Web3Forms rejected an inquiry:", {
+    if (!providerResponse.ok) {
+      console.error("Resend rejected an inquiry:", {
         status: providerResponse.status,
         message:
           typeof result?.message === "string"
@@ -90,7 +103,7 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({ success: true });
   } catch (error) {
-    console.error("Web3Forms request failed:", error);
+    console.error("Resend request failed:", error);
     return res.status(502).json({
       error: "Unable to send your inquiry right now. Please try again later.",
     });
