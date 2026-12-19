@@ -21,7 +21,9 @@ module.exports = async function handler(req, res) {
 
   const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
   if (!accessKey) {
-    console.error("Missing required environment variable: WEB3FORMS_ACCESS_KEY");
+    console.error(
+      "Missing required environment variable: WEB3FORMS_ACCESS_KEY",
+    );
     return res.status(500).json({ error: "Contact form is not configured." });
   }
 
