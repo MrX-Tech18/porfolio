@@ -4,7 +4,7 @@
       const CONFIG = {
         name: "Justin Gallano",
         monogram: "JG.",
-        email: "hello@yourname-va.com",
+        email: "justingallano27@gmail.com",
         availability: "Available for Q1 2027",
       };
 
