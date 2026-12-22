@@ -854,7 +854,12 @@ justin-gallano-3b61322b1"
             </div>
 
             <div class="contact-form reveal">
-              <form id="inquiry-form" novalidate>
+              <form
+                id="inquiry-form"
+                method="post"
+                action="/api/contact"
+                novalidate
+              >
                 <div class="form-row">
                   <div class="field">
                     <label for="f-name">Your Name *</label>

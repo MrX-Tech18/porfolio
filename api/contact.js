@@ -11,6 +11,18 @@ function isText(value, maxLength) {
   return typeof value === "string" && value.trim().length <= maxLength;
 }
 
+function getInput(req) {
+  const contentType = req.headers["content-type"] || "";
+  if (
+    contentType.includes("application/x-www-form-urlencoded") &&
+    (typeof req.body === "string" || Buffer.isBuffer(req.body))
+  ) {
+    return Object.fromEntries(new URLSearchParams(req.body.toString()));
+  }
+
+  return req.body;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
@@ -33,7 +45,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: "Contact form is not configured." });
   }
 
-  const input = req.body;
+  const input = getInput(req);
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     return res.status(400).json({ error: "Invalid form submission." });
   }
