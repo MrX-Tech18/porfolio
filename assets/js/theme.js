@@ -22,6 +22,9 @@
 
     function updateThemeControls(theme) {
       const isDark = theme === "dark";
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.content = isDark ? "#171916" : "#f7f5f0";
+
       themeToggles.forEach((toggle) => {
         toggle.setAttribute(
           "aria-label",
