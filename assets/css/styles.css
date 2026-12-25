@@ -2202,28 +2202,6 @@ img {
   will-change: transform, opacity;
 }
 
-.cinematic-intro-skip {
-  position: fixed;
-  top: 1.25rem;
-  right: var(--gutter);
-  z-index: 2147483001;
-  display: none;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid rgb(37 42 37 / 0.28);
-  background: #f8f7f2;
-  color: #252a25;
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.intro-pending .cinematic-intro-skip {
-  display: inline-flex;
-}
-
 .intro-pending .skip-link {
   z-index: 2147483002;
 }
@@ -2241,10 +2219,6 @@ img {
     max-width: 19rem;
     font-size: 0.56rem;
     line-height: 1.8;
-  }
-
-  .cinematic-intro-skip {
-    top: 0.85rem;
   }
 }
 
@@ -2274,8 +2248,7 @@ img {
     opacity: 1;
   }
 
-  .cinematic-intro,
-  .cinematic-intro-skip {
+  .cinematic-intro {
     display: none !important;
   }
 }

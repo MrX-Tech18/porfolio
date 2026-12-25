@@ -45,8 +45,7 @@
     }
 
     const intro = document.getElementById("cinematic-intro");
-    const skipButton = document.getElementById("cinematic-intro-skip");
-    if (!intro || !skipButton) {
+    if (!intro) {
       root.classList.remove("intro-pending");
       return;
     }
@@ -71,7 +70,6 @@
       timeline?.kill();
       cleanup();
 
-      const focusedSkip = document.activeElement === skipButton;
       const animatedElements = [
         intro,
         document.querySelector(".cinematic-intro-monogram"),
@@ -91,29 +89,16 @@
       }
 
       intro.hidden = true;
-      skipButton.hidden = true;
       root.classList.remove("intro-pending");
-
-      if (focusedSkip) {
-        const heroTitle = document.querySelector(".hero-title");
-        heroTitle?.setAttribute("tabindex", "-1");
-        heroTitle?.focus({ preventScroll: true });
-      }
     }
 
     function handleKeydown(event) {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" || event.key === "Enter" || event.key === " ")
         finish();
-      } else if (
-        (event.key === "Enter" || event.key === " ") &&
-        !skipButton.contains(event.target)
-      ) {
-        finish();
-      }
     }
 
-    function handlePointerInteraction(event) {
-      if (!skipButton.contains(event.target)) finish();
+    function handlePointerInteraction() {
+      finish();
     }
 
     function handleVisibilityChange() {
@@ -224,7 +209,6 @@
         .to(heroProofline, { autoAlpha: 1, y: 0, duration: 0.5 }, 4.48);
     }
 
-    skipButton.addEventListener("click", finish);
     document.addEventListener("pointerdown", handlePointerInteraction, true);
     document.addEventListener("wheel", finish, { once: true, passive: true });
     document.addEventListener("keydown", handleKeydown, true);
