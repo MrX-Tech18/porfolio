@@ -9,8 +9,9 @@ endpoint.
 - `assets/css/` — site styles.
 - `assets/js/` — site behavior, theme controls, cinematic intro, and Tawk
   widget loader.
-- `assets/js/vendor/gsap.min.js` — pinned GSAP runtime, requested only for the
-  first-visit intro.
+- `assets/js/vendor/gsap.min.js` — locally served, pinned GSAP runtime for the
+  cinematic intro, which plays on every page load unless reduced motion is
+  enabled. Visitors can skip it at any time.
 - `assets/images/` — portfolio photography.
 - `assets/icons/` — favicon.
 - `api/contact.js` — Vercel contact-form endpoint.

@@ -1,6 +1,5 @@
 (() => {
   const root = document.documentElement;
-  const storageKey = "jg-cinematic-intro-seen";
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function loadGsap() {
@@ -29,19 +28,7 @@
     });
   }
 
-  try {
-    if (
-      motionPreference.matches ||
-      window.location.hash ||
-      window.scrollY > 0 ||
-      localStorage.getItem(storageKey) === "true"
-    ) {
-      return;
-    }
-  } catch (error) {
-    console.warn("Unable to read the intro preference; skipping the intro.", error);
-    return;
-  }
+  if (motionPreference.matches) return;
 
   root.classList.add("intro-pending");
   const introStartedAt = performance.now();
@@ -52,7 +39,7 @@
   function initializeIntro() {
     if (root.dataset.introInitialized === "true") return;
     root.dataset.introInitialized = "true";
-    if (window.location.hash || window.scrollY > 0 || motionPreference.matches) {
+    if (motionPreference.matches) {
       root.classList.remove("intro-pending");
       return;
     }
@@ -68,14 +55,6 @@
     let watchdog;
     let finished = false;
 
-    function rememberIntro() {
-      try {
-        localStorage.setItem(storageKey, "true");
-      } catch (error) {
-        console.warn("Unable to save the intro preference.", error);
-      }
-    }
-
     function cleanup() {
       window.clearTimeout(watchdog);
       document.removeEventListener("pointerdown", handlePointerInteraction, true);
@@ -86,7 +65,7 @@
       motionPreference.removeEventListener?.("change", handleMotionChange);
     }
 
-    function finish({ remember = true } = {}) {
+    function finish() {
       if (finished) return;
       finished = true;
       timeline?.kill();
@@ -114,7 +93,6 @@
       intro.hidden = true;
       skipButton.hidden = true;
       root.classList.remove("intro-pending");
-      if (remember) rememberIntro();
 
       if (focusedSkip) {
         const heroTitle = document.querySelector(".hero-title");
@@ -169,8 +147,6 @@
 
     function playIntro(gsap) {
       if (finished) return;
-
-      rememberIntro();
 
       const monogram = document.querySelector(".cinematic-intro-monogram");
       const rule = document.querySelector(".cinematic-intro-rule");
@@ -258,7 +234,7 @@
 
     const maxIntroDuration = 5500;
     watchdog = window.setTimeout(
-      () => finish({ remember: false }),
+      finish,
       Math.max(0, maxIntroDuration - (performance.now() - introStartedAt)),
     );
 
@@ -271,7 +247,7 @@
       .catch((error) => {
         if (!finished) {
           console.warn("The intro was skipped because GSAP is unavailable.", error);
-          finish({ remember: false });
+          finish();
         }
       });
   }
