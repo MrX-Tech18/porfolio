@@ -228,24 +228,24 @@
         .to(descriptor, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.26)
         .to(
           intro,
-          { clipPath: "inset(100% 0% 0% 0%)", duration: 0.7 },
-          1.68,
+          { clipPath: "inset(100% 0% 0% 0%)", duration: 0.84 },
+          2.26,
         )
-        .to(heroPortrait, { autoAlpha: 1, scale: 1, y: 0, duration: 0.78 }, 1.9)
-        .to(heroEyebrow, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.96)
-        .to(heroTitle, { autoAlpha: 1, y: 0, duration: 0.54 }, 2.04)
+        .to(heroPortrait, { autoAlpha: 1, scale: 1, y: 0, duration: 0.95 }, 2.84)
+        .to(heroEyebrow, { autoAlpha: 1, y: 0, duration: 0.45 }, 2.9)
+        .to(heroTitle, { autoAlpha: 1, y: 0, duration: 0.68 }, 3.02)
         .to(
           heroDescription,
-          { autoAlpha: 1, y: 0, duration: 0.42 },
-          2.14,
+          { autoAlpha: 1, y: 0, duration: 0.52 },
+          3.2,
         )
         .to(
           headerItems,
-          { autoAlpha: 1, y: 0, duration: 0.38, stagger: 0.06 },
-          2.3,
+          { autoAlpha: 1, y: 0, duration: 0.46, stagger: 0.07 },
+          3.55,
         )
-        .to(heroActions, { autoAlpha: 1, y: 0, duration: 0.4 }, 2.42)
-        .to(heroProofline, { autoAlpha: 1, y: 0, duration: 0.38 }, 2.62);
+        .to(heroActions, { autoAlpha: 1, y: 0, duration: 0.48 }, 3.86)
+        .to(heroProofline, { autoAlpha: 1, y: 0, duration: 0.5 }, 4.48);
     }
 
     skipButton.addEventListener("click", finish);
@@ -256,7 +256,7 @@
     window.addEventListener("pagehide", finish, { once: true });
     motionPreference.addEventListener?.("change", handleMotionChange);
 
-    const maxIntroDuration = 3500;
+    const maxIntroDuration = 5500;
     watchdog = window.setTimeout(
       () => finish({ remember: false }),
       Math.max(0, maxIntroDuration - (performance.now() - introStartedAt)),
