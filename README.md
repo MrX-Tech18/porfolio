@@ -7,7 +7,10 @@ endpoint.
 
 - `index.html` — site entry point.
 - `assets/css/` — site styles.
-- `assets/js/` — site behavior and the Tawk widget loader.
+- `assets/js/` — site behavior, theme controls, cinematic intro, and Tawk
+  widget loader.
+- `assets/js/vendor/gsap.min.js` — pinned GSAP runtime, requested only for the
+  first-visit intro.
 - `assets/images/` — portfolio photography.
 - `assets/icons/` — favicon.
 - `api/contact.js` — Vercel contact-form endpoint.
