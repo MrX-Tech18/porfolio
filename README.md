@@ -6,9 +6,9 @@ endpoint.
 ## Project structure
 
 - `index.html` — site entry point.
-- `assets/css/` — site styles.
-- `assets/js/` — site behavior, theme controls, cinematic intro, and Tawk
-  widget loader.
+- `assets/css/` — site styles, including the animated hero aurora.
+- `assets/js/` — site behavior, theme controls, cinematic intro, the lightweight
+  hero particle network, and Tawk widget loader.
 - `assets/js/vendor/gsap.min.js` — locally served, pinned GSAP runtime for the
   cinematic intro, which plays on every page load unless reduced motion is
   enabled. Keyboard, pointer, or scroll input can end it early.
