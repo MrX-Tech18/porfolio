@@ -1,1 +1,18 @@
-# porfolio
+# Justin Gallano Portfolio
+
+A static HTML, CSS, and JavaScript portfolio with a Vercel serverless contact
+endpoint.
+
+## Project structure
+
+- `index.html` — site entry point.
+- `assets/css/` — site styles.
+- `assets/js/` — site behavior and the Tawk widget loader.
+- `assets/images/` — portfolio photography.
+- `assets/icons/` — favicon.
+- `api/contact.js` — Vercel contact-form endpoint.
+- `vercel.json` — response security headers.
+
+The site has no package manager or build step. Vercel serves the root
+`index.html`, static assets, and `/api/contact`; configure the contact API
+environment variables in the deployment settings.

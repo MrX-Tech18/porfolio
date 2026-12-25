@@ -48,7 +48,7 @@
               <div><strong>Studio North</strong> — Invoice #1042 Paid Receipt</div>
               <span style="color:var(--muted-ink);font-size:0.6rem;">11:02 AM</span>
             </div>
-            <div style="padding:0.75rem;background:#FAF8F3;font-size:0.64rem;line-height:1.5;color:var(--muted-ink);">
+            <div style="padding:0.75rem;background:var(--mockup-soft-row);font-size:0.64rem;line-height:1.5;color:var(--muted-ink);">
               <strong style="color:var(--olive);text-transform:uppercase;letter-spacing:0.06em;font-size:0.56rem;">Drafted Executive Reply:</strong><br/>
               “Hi Claire — Thank you for sending the updated deck. I’ve placed it in our Thursday review folder and blocked 30 minutes at 2:00 PM EST to walk through next steps.”
             </div>
@@ -138,7 +138,7 @@
                 <tr><td>Aurelia Studio</td><td>Onboarding Packet</td><td><span class="tag tag-olive">Complete</span></td><td>Jan 12</td></tr>
                 <tr><td>Harbor &amp; Co.</td><td>Vendor Sheet Audit</td><td><span class="tag tag-sage">In Review</span></td><td>Jan 16</td></tr>
                 <tr><td>Sora Interiors</td><td>Sample Logistics</td><td><span class="tag tag-taupe">Scheduled</span></td><td>Jan 19</td></tr>
-                <tr style="background:#F7F5EF;font-weight:600;"><td>Total Active</td><td>3 Records</td><td>1 Done / 2 Open</td><td>=COUNTA()</td></tr>
+                <tr style="background:var(--mockup-highlight-row);font-weight:600;"><td>Total Active</td><td>3 Records</td><td>1 Done / 2 Open</td><td>=COUNTA()</td></tr>
               </tbody>
             </table>
           </div>`,

@@ -13,12 +13,52 @@
   --taupe-light: rgba(183, 169, 154, 0.45);
   --charcoal: #292b27;
   --muted-ink: #5b5d56;
+  --header-surface: rgba(247, 245, 239, 0.92);
+  --section-hover: rgba(238, 233, 223, 0.45);
+  --mockup-surface: #ffffff;
+  --mockup-bar: #f4f2ec;
+  --mockup-border: rgba(41, 43, 39, 0.12);
+  --mockup-row-border: #f0ede6;
+  --mockup-subtle: #efeae1;
+  --mockup-subtle-ink: #5c5145;
+  --mockup-soft-row: #faf8f3;
+  --mockup-highlight-row: #f7f5ef;
+  --mockup-table-border: #efece5;
+  --mockup-table-side-border: #f3f0ea;
+  --mockup-table-head: #f4f2ec;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans:
     "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --container-max: 1240px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ivory: #171b19;
+  --cream: #202622;
+  --sage: #aab9a1;
+  --sage-soft: rgba(170, 185, 161, 0.16);
+  --olive: #b8c8b0;
+  --olive-hover: #c7d4c0;
+  --taupe: #849084;
+  --taupe-light: rgba(170, 185, 161, 0.22);
+  --charcoal: #edf0e9;
+  --muted-ink: #b8c0b7;
+  --header-surface: rgba(23, 27, 25, 0.92);
+  --section-hover: rgba(170, 185, 161, 0.08);
+  --mockup-surface: #222925;
+  --mockup-bar: #2c342f;
+  --mockup-border: rgba(237, 240, 233, 0.15);
+  --mockup-row-border: rgba(237, 240, 233, 0.1);
+  --mockup-subtle: #343d36;
+  --mockup-subtle-ink: #d4dbd1;
+  --mockup-soft-row: #2a322d;
+  --mockup-highlight-row: #343d36;
+  --mockup-table-border: rgba(237, 240, 233, 0.12);
+  --mockup-table-side-border: rgba(237, 240, 233, 0.08);
+  --mockup-table-head: #2c342f;
 }
 
 *,
@@ -33,8 +73,12 @@ html {
   font-size: 16px;
   background-color: var(--ivory);
   color: var(--charcoal);
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 body {
@@ -45,6 +89,9 @@ body {
   color: var(--charcoal);
   overflow-x: hidden;
   position: relative;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 /* Subtle Organic Paper Grain Overlay */
@@ -222,7 +269,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 60;
-  background-color: rgba(247, 245, 239, 0.92);
+  background-color: var(--header-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--taupe-light);
@@ -257,6 +304,46 @@ button {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--charcoal);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--taupe-light);
+  border-radius: 50%;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s var(--ease-editorial);
+}
+
+.theme-toggle:hover {
+  border-color: var(--olive);
+  transform: rotate(12deg);
+}
+
+.theme-toggle-icon {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.theme-toggle:hover .theme-toggle-icon {
+  transform: scale(1.12);
+}
+
+.mobile-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .nav-links {
@@ -697,7 +784,7 @@ button {
 }
 
 .service-row:hover {
-  background-color: rgba(238, 233, 223, 0.45);
+  background-color: var(--section-hover);
 }
 
 .service-trigger {
@@ -945,8 +1032,8 @@ button {
 
 /* Realistic HTML/CSS UI Mockups inside Portfolio Previews */
 .mockup-frame {
-  background: #ffffff;
-  border: 1px solid rgba(41, 43, 39, 0.12);
+  background: var(--mockup-surface);
+  border: 1px solid var(--mockup-border);
   border-radius: 2px;
   font-size: 0.7rem;
   color: var(--charcoal);
@@ -958,8 +1045,8 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 0.75rem;
-  background-color: #f4f2ec;
-  border-bottom: 1px solid rgba(41, 43, 39, 0.08);
+  background-color: var(--mockup-bar);
+  border-bottom: 1px solid var(--mockup-border);
   font-size: 0.62rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -985,7 +1072,7 @@ button {
   gap: 0.6rem;
   align-items: center;
   padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid #f0ede6;
+  border-bottom: 1px solid var(--mockup-row-border);
 }
 .tag {
   display: inline-block;
@@ -1006,8 +1093,8 @@ button {
   border: 1px solid var(--sage);
 }
 .tag-taupe {
-  background: #efeae1;
-  color: #5c5145;
+  background: var(--mockup-subtle);
+  color: var(--mockup-subtle-ink);
 }
 
 /* Mockup 2: Calendar */
@@ -1028,7 +1115,7 @@ button {
   font-weight: 600;
   color: var(--muted-ink);
   padding-bottom: 3px;
-  border-bottom: 1px solid #eeeae2;
+  border-bottom: 1px solid var(--mockup-row-border);
 }
 .cal-block {
   padding: 0.35rem 0.4rem;
@@ -1046,8 +1133,8 @@ button {
   border-left: 2px solid var(--olive);
 }
 .cal-taupe {
-  background: #efeae1;
-  color: var(--charcoal);
+  background: var(--mockup-subtle);
+  color: var(--mockup-subtle-ink);
   border-left: 2px solid var(--taupe);
 }
 
@@ -1060,12 +1147,12 @@ button {
 .sheet-table th,
 .sheet-table td {
   padding: 0.45rem 0.55rem;
-  border-bottom: 1px solid #efece5;
-  border-right: 1px solid #f3f0ea;
+  border-bottom: 1px solid var(--mockup-table-border);
+  border-right: 1px solid var(--mockup-table-side-border);
   text-align: left;
 }
 .sheet-table th {
-  background: #f4f2ec;
+  background: var(--mockup-table-head);
   font-weight: 600;
   color: var(--olive);
   text-transform: uppercase;
@@ -1076,7 +1163,7 @@ button {
 /* Mockup 4: Report */
 .report-mock {
   padding: 1.1rem;
-  background: #faf8f3;
+  background: var(--mockup-soft-row);
 }
 .report-cols {
   display: grid;
@@ -1399,6 +1486,46 @@ button {
   padding-block: 2.5rem;
   background-color: var(--ivory);
   border-top: 1px solid var(--taupe-light);
+}
+
+.hero,
+.section,
+.section-cream,
+.about-visual,
+.site-footer,
+.contact-form,
+.case-drawer,
+.mobile-drawer,
+.testimonial-card,
+.project-preview,
+.service-row,
+.tool-cell {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.project-preview {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.45s var(--ease-editorial);
+}
+
+.service-row {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.tool-cell {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .footer-inner {
